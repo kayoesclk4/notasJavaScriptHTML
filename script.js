@@ -1,4 +1,4 @@
-// Dados dos alunos (pode mover para um arquivo dados.js depois, se quiser)
+//dados dos alunos
 const instituicao = {
   alunos: [
     { nome: "Ana",          notas: [7.5, 8.0, 6.8, 9.0] },
@@ -10,7 +10,7 @@ const instituicao = {
     { nome: "Gabriela",     notas: [7.8, 8.1, 7.4, 8.3] }
   ]
 };
-
+// funcao que é chamada ao clicar no botao "consultar" e que faz a busca do aluno insrido no input e faz a media das notas
 function consultarAluno() {
   const input = document.getElementById("nomeAluno");
   const nomeDigitado = input.value.trim();
@@ -39,7 +39,6 @@ function consultarAluno() {
 
   // Calcula média
   // .reduce() soma todos os números da array de notas
-
   const soma = aluno.notas.reduce((total, nota) => total + nota, 0);
   const media = soma / aluno.notas.length;
   const mediaFormatada = media.toFixed(1);
@@ -49,7 +48,7 @@ function consultarAluno() {
   const classe = aprovado ? "aprovado" : "recuperacao";
 
   // Monta o resultado
-   // Template Strings (usando `): permite injetar variáveis direto no HTML com ${} 
+  // Template Strings (usando `): permite injetar variáveis direto no HTML com ${} 
   resultado.innerHTML = `
     <strong>Aluno:</strong> ${aluno.nome}<br>
     <div class="media">${mediaFormatada}</div>
